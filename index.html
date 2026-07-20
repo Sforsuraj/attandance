@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RFID Attendance Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <h1>RFID Attendance Management System</h1>
+    </header>
+
+    <main class="dashboard-container">
+        <div id="error-panel" class="error-panel hidden">
+            <div class="error-content">
+                <strong>Unable to connect to Firebase.</strong>
+                <p>Please check your internet or Firebase configuration.</p>
+            </div>
+        </div>
+
+        <section class="filters-card">
+            <div class="filter-group">
+                <label for="filter-date">Date</label>
+                <input type="date" id="filter-date">
+            </div>
+            <div class="filter-group">
+                <label for="filter-dept">Department</label>
+                <select id="filter-dept">
+                    <option value="All">All</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="filter-year">Year</label>
+                <select id="filter-year">
+                    <option value="All">All</option>
+                </select>
+            </div>
+            <div class="filter-group search-group">
+                <label for="search-box">Search</label>
+                <input type="text" id="search-box" placeholder="Search UID, Roll Number, or Name...">
+            </div>
+        </section>
+
+        <section class="session-stats-panel" id="session-stats-panel">
+            </section>
+
+        <section class="table-card">
+            <div id="loading-spinner" class="spinner-overlay hidden">
+                <div class="spinner"></div>
+            </div>
+
+            <div class="table-responsive">
+                <table id="attendance-table">
+                    <thead>
+                        <tr id="table-header-row">
+                            <th data-sort="uid" class="sortable">UID <span class="sort-icon"></span></th>
+                            <th data-sort="rollNumber" class="sortable">Roll Number <span class="sort-icon"></span></th>
+                            <th data-sort="name" class="sortable">Student Name <span class="sort-icon"></span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        </tbody>
+                </table>
+            </div>
+
+            <div id="empty-state" class="empty-state hidden">
+                <p>No Attendance Records Found</p>
+            </div>
+
+            <div class="pagination-footer">
+                <div class="page-info">
+                    Showing <span id="page-start">0</span> to <span id="page-end">0</span> of <span id="total-rows">0</span> records
+                </div>
+                <div class="pagination-controls">
+                    <button id="btn-prev" class="btn btn-pagination" disabled>Previous</button>
+                    <span id="page-current">1</span>
+                    <button id="btn-next" class="btn btn-pagination" disabled>Next</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="js/script.js"></script>
+</body>
+</html>
